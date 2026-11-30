@@ -49,11 +49,11 @@
         'piso1-aula-ninos-2' => __('Salón infantil'),
         'piso1-aula-ninos-3' => __('Salón infantil'),
         'piso1-aula-ninos-4' => __('Salón infantil'),
-        'piso1-aula-1-1' => __('Aula 1'),
-        'piso1-aula-1-2' => __('Aula 1'),
-        'piso1-aula-2' => __('Aula 2'),
-        'piso1-aula-3-1' => __('Aula 3'),
-        'piso1-aula-3-2' => __('Aula 3'),
+        'piso1-aula-1-1' => __('Salón infantil'),
+        'piso1-aula-1-2' => __('Salón infantil'),
+        'piso1-aula-2' => __('Aula'),
+        'piso1-aula-3-1' => __('Aula'),
+        'piso1-aula-3-2' => __('Aula'),
         'piso1-pasillo' => __('Pasillo'),
         'piso1-sanitario-1' => __('Sanitario de damas'),
         'piso1-sanitario-2' => __('Sanitario de damas'),
@@ -105,6 +105,21 @@
             <img src="{{ asset('img/Nosotros/instituto/exterior-puerta-principal.webp') }}" alt="{{ __('Planta Baja (afuera)') }}" width="1280" height="960" loading="lazy" decoding="async" class="aspect-4/3 w-full rounded-2xl bg-neutral-100 object-cover">
         </div>
 
+        <div class="mx-auto mt-12 max-w-7xl">
+            <div class="max-w-4xl space-y-4 text-pretty text-neutral-700">
+                <p>{{ __('Fundada en 2003 con donaciones de empresarios taiwaneses y miembros de la comunidad en México, esta escuela se registró oficialmente en 2005 y se constituyó como fundación sin fines de lucro en 2019.') }}</p>
+                <p>{{ __('Con el espíritu de «Sembrar para que las futuras generaciones cosechen», hemos trabajado con dedicación en esta tierra; además de permitir que los hijos de la comunidad y nuestros amigos mexicanos aprendan chino mandarín, nos dedicamos a crear una plataforma de intercambio cultural, con el deseo de retribuir y contribuir a la sociedad mexicana.') }}</p>
+            </div>
+            <div class="mt-8 grid gap-6 sm:grid-cols-2">
+                @foreach ([['miembros-2005-2011', __('Miembros de la institución (2005-2011)')], ['donantes-y-miembros-historicos', __('Foto grupal de donantes y miembros históricos')]] as [$photo, $caption])
+                    <figure>
+                        <img src="{{ asset("img/Nosotros/{$photo}.webp") }}" alt="{{ $caption }}" loading="lazy" decoding="async" class="h-auto w-full rounded-2xl bg-neutral-100 sm:h-96 sm:object-contain">
+                        <figcaption class="mt-2 text-center text-sm text-neutral-600">{{ $caption }}</figcaption>
+                    </figure>
+                @endforeach
+            </div>
+        </div>
+
         <div class="mx-auto mt-12 grid max-w-7xl gap-4 md:grid-cols-2">
             <div class="rounded-2xl bg-neutral-50 p-6">
                 <h3 class="text-lg font-semibold uppercase text-brand-blue">{{ __('Misión') }}</h3>
@@ -153,7 +168,7 @@
             </div>
 
             <x-site.section-heading class="mt-16">{{ __('Conoce a Nuestros Maestros Expertos') }}</x-site.section-heading>
-            <p class="mt-4 max-w-6xl text-pretty text-neutral-700">{{ __('Profesores nativos y certificados que combinan experiencia pedagógica con una auténtica pasión por enseñar. Te acompañamos paso a paso con paciencia, dinamismo y grupos reducidos para que hables chino con naturalidad.') }}</p>
+            <p class="mt-4 max-w-6xl text-pretty text-neutral-700">{{ __('Profesores nativos y certificados que combinan experiencia pedagógica con una auténtica pasión por enseñar. Te acompañamos paso a paso con paciencia, dinamismo y grupos reducidos para que hables chino mandarín con naturalidad.') }}</p>
 
             <div class="relative mt-8" x-data="{
                 atStart: true,

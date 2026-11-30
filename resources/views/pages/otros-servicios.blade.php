@@ -140,7 +140,7 @@
     <section id="enlace-profesional" class="scroll-mt-20 bg-neutral-50 px-4 py-16">
         <div class="mx-auto max-w-7xl">
             <x-site.section-heading :eyebrow="__('Enlace Profesional')">{{ __('Servicios de Vinculación y Enlace Profesional') }}</x-site.section-heading>
-            <p class="mt-3 max-w-6xl text-pretty text-neutral-600">{{ __('Conectamos tus requerimientos con especialistas bilingües (chino-español) calificados de nuestra red.') }}</p>
+            <p class="mt-3 max-w-6xl text-pretty text-neutral-600">{{ __('Conectamos tus requerimientos con especialistas bilingües (chino mandarín-español) calificados de nuestra red.') }}</p>
 
             <div class="mt-8 grid gap-6 md:grid-cols-2">
                 <article class="rounded-2xl bg-white p-6 shadow-sm">
@@ -155,7 +155,7 @@
                 <article class="rounded-2xl bg-white p-6 shadow-sm">
                     <h3 class="text-xl font-semibold">{{ __('Guías de Turismo Bilingües') }}</h3>
                     <ul class="mt-4 space-y-2 text-neutral-600">
-                        <li><strong class="text-neutral-900">{{ __('Recorridos:') }}</strong> {{ __('Rutas turísticas y culturales en chino y español.') }}</li>
+                        <li><strong class="text-neutral-900">{{ __('Recorridos:') }}</strong> {{ __('Rutas turísticas y culturales en chino mandarín y español.') }}</li>
                         <li><strong class="text-neutral-900">{{ __('Atención:') }}</strong> {{ __('Delegaciones de negocios, visitas oficiales o viajes privados.') }}</li>
                         <li><strong class="text-neutral-900">{{ __('Enlace:') }}</strong> {{ __('Contacto directo con guías locales bilingües calificados.') }}</li>
                     </ul>

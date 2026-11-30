@@ -66,7 +66,7 @@
     <section id="actividades-culturales" class="scroll-mt-20 px-4 py-16">
         <div class="mx-auto max-w-7xl">
             <x-site.section-heading>{{ __('Actividades Culturales') }}</x-site.section-heading>
-            <p class="mt-4 max-w-6xl text-pretty text-neutral-600">{{ __('El idioma y la cultura van de la mano. Cada mes, nuestros cursos incluyen una actividad vivencial —gastronomía, arte y tradiciones— para vivir el chino más allá de los libros.') }}</p>
+            <p class="mt-4 max-w-6xl text-pretty text-neutral-600">{{ __('El idioma y la cultura van de la mano. Cada mes, nuestros cursos incluyen una actividad vivencial —gastronomía, arte y tradiciones— para vivir el chino mandarín más allá de los libros.') }}</p>
 
             <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 @foreach ($culturalActivities as $event)

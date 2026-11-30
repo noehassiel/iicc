@@ -356,7 +356,7 @@
             <div class="mt-6 rounded-2xl bg-white p-6 shadow-sm">
                 <h3 class="font-semibold">{{ __('¿Cómo podemos ayudarte en el IICC?') }}</h3>
                 <p class="mt-2 text-neutral-600">
-                    {{ __('En IICC te brindamos la preparación lingüística y, a solicitud del alumno regular, emitimos 1 carta de recomendación académica. No obstante, la selección del programa y la postulación son 100% personales a través de Campus China.') }}
+                    {{ __('En IICC te brindamos la preparación lingüística y, a solicitud del alumno regular, emitimos 1 carta de recomendación académica. No obstante, la selección del programa y la postulación son 100% personales a través de Campus China Continental.') }}
                 </p>
             </div>
 
@@ -411,7 +411,7 @@
             </div>
 
             <div class="mt-8 text-center">
-                <p class="font-medium">{{ __('¿Estudiar y trabajar en China? Te ayudamos a postularte.') }}</p>
+                <p class="font-medium">{{ __('¿Estudiar y trabajar en China Continental? Te ayudamos a postularte.') }}</p>
                 <x-site.whatsapp-button :message="__('Hola, me gustaría estudiar en China Continental. ¿Me pueden asesorar?')"
                     class="mt-4">{{ __('¡Solicita asesoría a IICC!') }}</x-site.whatsapp-button>
             </div>

@@ -44,6 +44,16 @@
             "file": "09-experiencia-de-envolver-zongzi.webp",
             "caption_es": "Experiencia de envolver zongzi",
             "caption_zh": "體驗傳統包粽子"
+        },
+        {
+            "file": "10-taller-de-tanghulu.webp",
+            "caption_es": "Taller gastronómico preparación de Tanghulu",
+            "caption_zh": "傳統小吃製作：糖葫蘆"
+        },
+        {
+            "file": "11-taller-de-dumplings.webp",
+            "caption_es": "Taller gastronómico preparación de dumplings",
+            "caption_zh": "傳統美食手作課：包水餃"
         }
     ],
     "manualidad": [
@@ -91,6 +101,11 @@
             "file": "09-linternas-hechas-a-mano.webp",
             "caption_es": "Linternas hechas a mano",
             "caption_zh": "自製中秋燈籠"
+        },
+        {
+            "file": "10-pintura-de-tinta-soplada.webp",
+            "caption_es": "Clase de arte tradicional pintura de tinta soplada",
+            "caption_zh": "傳統水墨吹畫"
         }
     ],
     "otros": [
@@ -143,6 +158,21 @@
             "file": "10-experimentando-con-la-vestimenta-tradicional.webp",
             "caption_es": "Experimentando con la vestimenta tradicional",
             "caption_zh": "體驗傳統服飾"
+        },
+        {
+            "file": "11-taller-de-diabolo.webp",
+            "caption_es": "Arte tradicional taller de diábolo",
+            "caption_zh": "傳統民俗技藝：扯鈴體驗"
+        },
+        {
+            "file": "12-clase-de-diabolo-tradicional.webp",
+            "caption_es": "Clase del diábolo tradicional",
+            "caption_zh": "體驗傳統扯鈴"
+        },
+        {
+            "file": "13-artes-marciales-y-expresion-corporal.webp",
+            "caption_es": "Clase de artes marciales chinas y expresión corporal",
+            "caption_zh": "中華武術與體能律動課"
         }
     ],
     "ano-nuevo-chino": [

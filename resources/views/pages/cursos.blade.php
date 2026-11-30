@@ -48,7 +48,7 @@
         ],
         [
             'glyph' => '獎',
-            'title' => __('Becas escolares y a Taiwán o China'),
+            'title' => __('Becas escolares y a Taiwán o China Continental'),
             'body' => __(
                 'Impulsamos tu camino académico. Premiamos tu constancia con becas internas de excelencia y te apoyamos para postular a becas gubernamentales e internacionales.',
             ),
@@ -434,7 +434,7 @@
 
     {{-- CTA --}}
     <x-site.cta tone="dusk" :message="__('Hola, quiero información sobre los cursos de chino.')" :button="__('¡Contáctanos por WhatsApp!')">
-        <x-slot:heading>{{ __('¿Listo para tu viaje al mundo chino?') }}</x-slot:heading>
+        <x-slot:heading>{{ __('¿Listo para tu viaje al mundo chino mandarín?') }}</x-slot:heading>
     </x-site.cta>
 
     {{-- Photo lightbox: any class photo enlarged, browsable within its section --}}
