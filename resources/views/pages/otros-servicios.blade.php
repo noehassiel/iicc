@@ -4,6 +4,20 @@
         'src' => asset("img/other/{$photo}.webp"),
         'alt' => __('Curso de Verano en IICC'),
     ], ['CursodeVerano', 'CursodeVerano2', 'CursodeVerano3', 'CursodeVerano4']);
+
+    /** Cultural-class photos: [file in img/other, caption]. They follow the summer photos in the lightbox. */
+    $cultural = [
+        ['cultural-tanghulu', __('Taller gastronómico preparación de Tanghulu')],
+        ['cultural-dumplings', __('Taller gastronómico preparación de dumplings')],
+        ['cultural-tinta-soplada', __('Clase de arte tradicional pintura de tinta soplada')],
+        ['cultural-diabolo-taller', __('Arte tradicional taller de diábolo')],
+        ['cultural-diabolo-clase', __('Clase del diábolo tradicional')],
+        ['cultural-artes-marciales', __('Clase de artes marciales chinas y expresión corporal')],
+    ];
+
+    foreach ($cultural as [$photo, $caption]) {
+        $summer[] = ['src' => asset("img/other/{$photo}.webp"), 'alt' => $caption];
+    }
 @endphp
 
 <x-layouts.site title="Otros Servicios">
@@ -92,12 +106,16 @@
             <x-site.whatsapp-button :message="__('Hola, me gustaría conocer fechas y costos del curso de verano.')" class="mt-8">{{ __('Solicita fechas y costos a IICC') }}</x-site.whatsapp-button>
 
             <h3 class="mt-12 text-center text-lg font-semibold">{{ __('Galería: Momentos de Nuestro Curso de Verano en 2026') }}</h3>
-            <div class="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
-                @foreach ($summer as $photo)
-                    <button type="button" x-on:click="show('verano', {{ $loop->index }})" class="group block cursor-zoom-in overflow-hidden rounded-xl bg-neutral-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue" aria-label="{{ __('Ampliar foto') }}">
-                        <img src="{{ $photo['src'] }}" alt="" loading="lazy" decoding="async" class="aspect-4/3 w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-[1.04]">
-                    </button>
-                @endforeach
+            <div class="gallery-marquee mt-4 -mx-4 overflow-x-auto px-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" role="region" aria-label="{{ __('Galería: Momentos de Nuestro Curso de Verano en 2026') }}">
+                <div class="gallery-marquee-track flex w-max gap-3">
+                    @foreach ([0, 1] as $copy)
+                        @foreach ($summer as $photo)
+                            <button type="button" x-on:click="show('verano', {{ $loop->index }})" @if ($copy) tabindex="-1" aria-hidden="true" @endif class="group block w-64 shrink-0 cursor-zoom-in overflow-hidden rounded-xl bg-neutral-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue sm:w-72" aria-label="{{ __('Ampliar foto') }}">
+                                <img src="{{ $photo['src'] }}" alt="" loading="lazy" decoding="async" class="aspect-4/3 w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-[1.04]">
+                            </button>
+                        @endforeach
+                    @endforeach
+                </div>
             </div>
             <p class="mt-4 text-center italic text-neutral-600">"{{ __('Descubre cómo nuestros estudiantes viven y disfrutan el idioma chino en IICC') }}"</p>
         </div>
