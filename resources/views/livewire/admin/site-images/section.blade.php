@@ -82,7 +82,7 @@
 
                     <div>
                         <input type="file" id="replace-{{ $item['id'] }}" wire:model="replacements.{{ $item['id'] }}" accept="image/jpeg,image/png,image/webp" class="sr-only">
-                        <flux:button as="label" for="replace-{{ $item['id'] }}" size="sm" icon="arrow-up-tray" class="cursor-pointer">Cambiar esta foto</flux:button>
+                        <flux:button type="button" size="sm" icon="arrow-up-tray" x-on:click="document.getElementById('replace-{{ $item['id'] }}').click()">Cambiar esta foto</flux:button>
                         @if ($image->canRestoreOriginal())
                             <flux:button type="button" size="sm" variant="ghost" icon="arrow-uturn-left" wire:click="restoreOriginal({{ $item['id'] }})" wire:confirm="¿Volver a la foto original? La foto que subiste se eliminará.">Restaurar foto original</flux:button>
                         @endif
@@ -105,7 +105,7 @@
                     <flux:icon name="photo" class="size-8 text-zinc-400" />
                     <flux:text>Agregar fotos<br>(puedes elegir varias; caben {{ $max - $count }} más)</flux:text>
                     <input type="file" id="add-photos" wire:model="newPhotos" accept="image/jpeg,image/png,image/webp" multiple class="sr-only">
-                    <flux:button as="label" for="add-photos" variant="primary" size="sm" icon="plus" class="cursor-pointer">Elegir fotos</flux:button>
+                    <flux:button type="button" variant="primary" size="sm" icon="plus" x-on:click="document.getElementById('add-photos').click()">Elegir fotos</flux:button>
                     <div wire:loading wire:target="newPhotos" class="text-sm">Subiendo…</div>
                     <flux:error name="newPhotos.*" />
                 </div>
