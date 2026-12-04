@@ -31,6 +31,9 @@ Route::middleware(['auth', 'verified', 'admin'])->prefix('admin')->name('admin.'
     Route::livewire('eventos/{event}', Admin\Events\Form::class)->name('events.edit');
     Route::livewire('imagenes', Admin\SiteImages\Index::class)->name('site-images.index');
     Route::livewire('imagenes/{section}', Admin\SiteImages\Section::class)->name('site-images.edit');
+    Route::livewire('maestros', Admin\Teachers\Index::class)->name('teachers.index');
+    Route::livewire('maestros/crear', Admin\Teachers\Form::class)->name('teachers.create');
+    Route::livewire('maestros/{teacher}', Admin\Teachers\Form::class)->name('teachers.edit');
     Route::livewire('resenas', Admin\Reviews\Index::class)->name('reviews.index');
     Route::livewire('resenas/crear', Admin\Reviews\Form::class)->name('reviews.create');
     Route::livewire('resenas/{review}', Admin\Reviews\Form::class)->name('reviews.edit');

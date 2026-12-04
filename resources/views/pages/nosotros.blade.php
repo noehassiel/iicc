@@ -5,21 +5,7 @@
         ['name' => 'Juan Christian Barrera Gama', 'hanzi' => null, 'role' => __('Seguridad y Atención en Campus'), 'image' => 'juan-barrera'],
     ];
 
-    // [file slug in img/Nosotros/maestros, Latin name, Traditional Chinese name, years teaching, classes: b = presencial y en línea, p = presencial, o = en línea]
-    $teachers = [
-        ['monica-qiu', 'Monica Qiu', '邱聯慈', 2, 'p'],
-        ['nora-wang', 'Nora Wang', '王鐸', 11, 'b'],
-        ['becky-cheng', 'Becky Cheng', '鄭雅方', 7, 'b'],
-        ['irene-chang', 'Irene Chang', '張萌', 2, 'o'],
-        ['jodie-chen', 'Jodie Chen', '陳思伃', 3, 'o'],
-        ['min-yi-chen', 'Min Yi Chen', '陳敏瑜', 2, 'p'],
-        ['zoey-qiu-mei', 'Zoey Qiu Mei', '邱梅盈熙', 2, 'p'],
-        ['ruby-her', 'Ruby Her', '賀立汝', 1, 'b'],
-        ['diana-chang', 'Diana Chang', '常翔', 18, 'p'],
-        ['jose-castro', 'José Antonio Castro Gutiérrez', null, 1, 'b'],
-        ['debby-lin', 'Debby Lin', '林霈芸', 2, 'o'],
-        ['melissa-feng', 'Melissa Feng', '馮昊', 6, 'b'],
-    ];
+    $teachers = App\Models\Teacher::published(); // managed from the admin panel (admin.teachers.*)
 
     $achievements = [
         ['value' => 12000, 'label' => __('Alumnos formados en el IICC desde 2003')],
@@ -159,20 +145,20 @@
                 },
             }" x-init="update()">
                 <div x-ref="rail" x-on:scroll.debounce.50ms="update()" class="-mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" role="list" aria-label="{{ __('Conoce a Nuestros Maestros Expertos') }}">
-                    @foreach ($teachers as [$slug, $name, $hanzi, $years, $classes])
+                    @foreach ($teachers as $teacher)
                         <div role="listitem" class="w-2/3 shrink-0 snap-start text-center sm:w-1/4">
-                            <img src="{{ asset("img/Nosotros/maestros/{$slug}.webp") }}" alt="{{ $name }}" width="600" height="600" loading="lazy" decoding="async" class="aspect-square w-full rounded-2xl bg-neutral-200 object-cover">
-                            <p class="mt-3 font-semibold">{{ $name }}</p>
-                            @if ($hanzi)
-                                <p class="font-kai text-sm text-neutral-600" lang="zh-Hant">{{ $hanzi }}</p>
+                            @if ($teacher->photoUrl())
+                                <img src="{{ $teacher->photoUrl() }}" alt="{{ $teacher->name }}" width="600" height="600" loading="lazy" decoding="async" class="aspect-square w-full rounded-2xl bg-neutral-200 object-cover">
+                            @endif
+                            <p class="mt-3 font-semibold">{{ $teacher->name }}</p>
+                            @if ($teacher->name_zh)
+                                <p class="font-kai text-sm text-neutral-600" lang="zh-Hant">{{ $teacher->name_zh }}</p>
                             @endif
                             <p class="mt-2 flex flex-wrap justify-center gap-1.5 text-xs font-medium">
-                                <span class="rounded-full bg-brand-orange/15 px-2.5 py-1 text-neutral-800">{{ $years === 1 ? __('1 año') : __('+:years años', ['years' => $years]) }}</span>
-                                <span class="rounded-full bg-brand-blue/10 px-2.5 py-1 text-brand-blue">{{ match ($classes) {
-                                    'b' => __('Presencial y en línea'),
-                                    'p' => __('Presencial'),
-                                    default => __('En línea'),
-                                } }}</span>
+                                @if ($teacher->yearsLabel())
+                                    <span class="rounded-full bg-brand-orange/15 px-2.5 py-1 text-neutral-800">{{ $teacher->yearsLabel() }}</span>
+                                @endif
+                                <span class="rounded-full bg-brand-blue/10 px-2.5 py-1 text-brand-blue">{{ $teacher->teaching_mode->label() }}</span>
                             </p>
                         </div>
                     @endforeach

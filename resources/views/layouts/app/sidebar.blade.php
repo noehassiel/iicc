@@ -21,6 +21,9 @@
                     <flux:sidebar.item icon="squares-2x2" :href="route('admin.site-images.index')" :current="request()->routeIs('admin.site-images.*')" wire:navigate>
                         Imágenes del sitio
                     </flux:sidebar.item>
+                    <flux:sidebar.item icon="academic-cap" :href="route('admin.teachers.index')" :current="request()->routeIs('admin.teachers.*')" wire:navigate>
+                        Maestros
+                    </flux:sidebar.item>
                     <flux:sidebar.item icon="star" :href="route('admin.reviews.index')" :current="request()->routeIs('admin.reviews.*')" wire:navigate>
                         Reseñas
                     </flux:sidebar.item>
