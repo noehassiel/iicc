@@ -141,3 +141,10 @@ it('uses the revised bilingual captions for the summer photos and class gallerie
     expect(SiteImages::gallery('otros-servicios.verano')[1]['caption'])->toBe('圍棋體驗')
         ->and(SiteImages::gallery('cursos.ninos')[0]['caption'])->toBe('IICC 兒童華語課');
 });
+
+it('tells the admin to make an oversized photo smaller', function (): void {
+    Livewire::test(Section::class, ['section' => 'cursos.adultos'])
+        ->set('newPhotos', [UploadedFile::fake()->image('enorme.jpg', 800, 600)->size(9000)])
+        ->assertHasErrors('newPhotos.0')
+        ->assertSee('Hazla más pequeña');
+});
