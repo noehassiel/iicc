@@ -60,7 +60,7 @@ return [
             'where' => 'Tarjeta «Niños» en «Cursos por edades» y la galería de fotos de la sección Niños. La 3.ª foto es la portada de la tarjeta y la 4.ª aparece en el carrusel de la parte superior.',
             'mode' => 'gallery', 'min' => 4, 'max' => 10, 'recommended' => 6, 'ratio' => 'horizontal 4:3',
             'captions' => true, 'online' => true,
-            'defaults' => $cursos('Claseninos', [[5, false], [4, false], [2, false], [6, false], [3, false], [1, true]], 'Clase de chino para niños en el IICC'),
+            'defaults' => $cursos('Claseninos', [[5, false], [4, false], [2, false], [6, false], [3, false], [1, true]], 'Clase de chino mandarín para niños en el IICC'),
         ],
         'cursos.adolescentes' => [
             'page' => 'cursos',
@@ -68,7 +68,7 @@ return [
             'where' => 'Tarjeta «Adolescentes» y la galería de la sección Adolescentes. La 3.ª foto es la portada de la tarjeta y la 2.ª aparece en el carrusel superior.',
             'mode' => 'gallery', 'min' => 3, 'max' => 10, 'recommended' => 5, 'ratio' => 'horizontal 4:3',
             'captions' => true, 'online' => true,
-            'defaults' => $cursos('Claseadolescente', [[3, false], [2, false], [4, false], [5, false], [1, true]], 'Clase de chino para adolescentes en el IICC'),
+            'defaults' => $cursos('Claseadolescente', [[3, false], [2, false], [4, false], [5, false], [1, true]], 'Clase de chino mandarín para adolescentes en el IICC'),
         ],
         'cursos.adultos' => [
             'page' => 'cursos',
@@ -76,7 +76,7 @@ return [
             'where' => 'Tarjeta «Adultos» y la galería de la sección Adultos. La 1.ª foto es la portada de la tarjeta y la 2.ª aparece en el carrusel superior.',
             'mode' => 'gallery', 'min' => 2, 'max' => 8, 'recommended' => 4, 'ratio' => 'horizontal 4:3',
             'captions' => true, 'online' => true,
-            'defaults' => $cursos('Claseadultos', [[2, false], [3, false], [1, false], [4, true]], 'Clase de chino para adultos en el IICC'),
+            'defaults' => $cursos('Claseadultos', [[2, false], [3, false], [1, false], [4, true]], 'Clase de chino mandarín para adultos en el IICC'),
         ],
         'cursos.grupal' => [
             'page' => 'cursos',
@@ -86,9 +86,9 @@ return [
             'captions' => true, 'online' => false,
             'slots' => ['1' => 'Presencial (foto principal)', '2' => 'Presencial (la que aparece al alternar)', '3' => 'En línea'],
             'defaults' => [
-                '1' => ['img/Cursos/Clasegrupal/Clasegrupal3.jpg', 'Clase grupal de chino en el IICC'],
-                '2' => ['img/Cursos/Clasegrupal/Clasegrupal2.jpg', 'Clase grupal de chino en el IICC'],
-                '3' => ['img/Cursos/Clasegrupal/Clasegrupal1.jpg', 'Clase grupal de chino en el IICC'],
+                '1' => ['img/Cursos/Clasegrupal/Clasegrupal3.jpg', 'Clase grupal de chino mandarín en el IICC'],
+                '2' => ['img/Cursos/Clasegrupal/Clasegrupal2.jpg', 'Clase grupal de chino mandarín en el IICC'],
+                '3' => ['img/Cursos/Clasegrupal/Clasegrupal1.jpg', 'Clase grupal de chino mandarín en el IICC'],
             ],
         ],
         'cursos.particular' => [
@@ -97,7 +97,7 @@ return [
             'where' => 'Mosaico junto a «Clases particulares»: la primera foto se muestra grande y las demás en una fila de tres.',
             'mode' => 'gallery', 'min' => 2, 'max' => 7, 'recommended' => 4, 'ratio' => 'horizontal 4:3 (la primera) y cuadrada',
             'captions' => true, 'online' => true,
-            'defaults' => $cursos('Claseparticular', [[2, false], [3, true], [1, true], [4, true]], 'Clase particular de chino en el IICC'),
+            'defaults' => $cursos('Claseparticular', [[2, false], [3, true], [1, true], [4, true]], 'Clase particular de chino mandarín en el IICC'),
         ],
         'cursos.mapa' => [
             'page' => 'cursos',
@@ -175,10 +175,10 @@ return [
             'mode' => 'gallery', 'min' => 4, 'max' => 20, 'recommended' => 10, 'ratio' => 'horizontal 4:3',
             'captions' => true, 'online' => false,
             'defaults' => [
-                ['img/other/CursodeVerano.webp', 'Curso de Verano en IICC', false],
-                ['img/other/CursodeVerano2.webp', 'Curso de Verano en IICC', false],
-                ['img/other/CursodeVerano3.webp', 'Curso de Verano en IICC', false],
-                ['img/other/CursodeVerano4.webp', 'Curso de Verano en IICC', false],
+                ['img/other/CursodeVerano.webp', 'La pintura de tinta soplada', false],
+                ['img/other/CursodeVerano2.webp', 'Juego del Go', false],
+                ['img/other/CursodeVerano3.webp', 'Experimento de la escritura de caracteres chinos', false],
+                ['img/other/CursodeVerano4.webp', 'Pintando máscaras de la Ópera de Pekín', false],
                 ['img/other/cultural-tanghulu.webp', 'Taller gastronómico preparación de Tanghulu', false],
                 ['img/other/cultural-dumplings.webp', 'Taller gastronómico preparación de dumplings', false],
                 ['img/other/cultural-tinta-soplada.webp', 'Clase de arte tradicional pintura de tinta soplada', false],

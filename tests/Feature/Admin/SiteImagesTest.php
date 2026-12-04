@@ -131,3 +131,13 @@ it('renders every public page with the editable photos', function (): void {
         $this->get(route($route))->assertOk();
     }
 });
+
+it('uses the revised bilingual captions for the summer photos and class galleries', function (): void {
+    expect(SiteImages::gallery('otros-servicios.verano')[1]['caption'])->toBe('Juego del Go')
+        ->and(SiteImages::gallery('cursos.ninos')[0]['caption'])->toBe('Clase de chino mandarín para niños en el IICC');
+
+    app()->setLocale('zh_TW');
+
+    expect(SiteImages::gallery('otros-servicios.verano')[1]['caption'])->toBe('圍棋體驗')
+        ->and(SiteImages::gallery('cursos.ninos')[0]['caption'])->toBe('IICC 兒童華語課');
+});

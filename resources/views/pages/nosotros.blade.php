@@ -1,24 +1,24 @@
 @php
     $staff = [
         ['name' => 'Grace Chang', 'hanzi' => '張清雲', 'role' => __('Directora General del IICC'), 'image' => 'grace-chang'],
-        ['name' => 'Jeymmi Rivera', 'hanzi' => null, 'role' => __('Coordinación y Admisiones'), 'image' => 'jeymmi-rivera'],
-        ['name' => 'Juan Barrera', 'hanzi' => null, 'role' => __('Seguridad y Atención en Campus'), 'image' => 'juan-barrera'],
+        ['name' => 'Jeymmi Yoselin Rivera Arteaga', 'hanzi' => null, 'role' => __('Coordinación y Admisiones'), 'image' => 'jeymmi-rivera'],
+        ['name' => 'Juan Christian Barrera Gama', 'hanzi' => null, 'role' => __('Seguridad y Atención en Campus'), 'image' => 'juan-barrera'],
     ];
 
-    // [file slug in img/Nosotros/maestros, Latin name, Traditional Chinese name, years teaching (null = not provided yet)]
+    // [file slug in img/Nosotros/maestros, Latin name, Traditional Chinese name, years teaching, classes: b = presencial y en línea, p = presencial, o = en línea]
     $teachers = [
-        ['monica-qiu', 'Monica Qiu', '邱聯慈', null],
-        ['nora-wang', 'Nora Wang', '王鐸', 11],
-        ['becky-cheng', 'Becky Cheng', '鄭雅方', null],
-        ['irene-chang', 'Irene Chang', '張萌', null],
-        ['jodie-chen', 'Jodie Chen', '陳思伃', null],
-        ['min-yi-chen', 'Min Yi Chen', '陳敏瑜', null],
-        ['zoey-qiu-mei', 'Zoey Qiu Mei', '邱梅盈熙', null],
-        ['ruby-her', 'Ruby Her', '賀立汝', 1],
-        ['diana-chang', 'Diana Chang', '常翔', null],
-        ['jose-castro', 'José Antonio Castro Gutiérrez', null, null],
-        ['debby-lin', 'Debby Lin', '林霈芸', null],
-        ['melissa-feng', 'Melissa Feng', '馮昊', 6],
+        ['monica-qiu', 'Monica Qiu', '邱聯慈', 2, 'p'],
+        ['nora-wang', 'Nora Wang', '王鐸', 11, 'b'],
+        ['becky-cheng', 'Becky Cheng', '鄭雅方', 7, 'b'],
+        ['irene-chang', 'Irene Chang', '張萌', 2, 'o'],
+        ['jodie-chen', 'Jodie Chen', '陳思伃', 3, 'o'],
+        ['min-yi-chen', 'Min Yi Chen', '陳敏瑜', 2, 'p'],
+        ['zoey-qiu-mei', 'Zoey Qiu Mei', '邱梅盈熙', 2, 'p'],
+        ['ruby-her', 'Ruby Her', '賀立汝', 1, 'b'],
+        ['diana-chang', 'Diana Chang', '常翔', 18, 'p'],
+        ['jose-castro', 'José Antonio Castro Gutiérrez', null, 1, 'b'],
+        ['debby-lin', 'Debby Lin', '林霈芸', 2, 'o'],
+        ['melissa-feng', 'Melissa Feng', '馮昊', 6, 'b'],
     ];
 
     $achievements = [
@@ -75,19 +75,17 @@
 
     <section id="historia" class="scroll-mt-20 px-4 py-16">
         <div class="mx-auto grid max-w-7xl gap-8 md:grid-cols-2 md:items-center">
-            <div>
+            <div class="space-y-4 text-pretty text-neutral-700">
                 <x-site.section-heading :eyebrow="__('Nuestra Historia')">{{ __('Desde 2003: Mucho más que una escuela') }}</x-site.section-heading>
-                <p class="mt-4 text-neutral-700">{{ __('Desde 2003, en el IICC unimos idioma y cultura como un legado vivo. Somos un puente humano para que México descubra la tradición china y un espacio de auténtica reconexión cultural para que la comunidad china en el extranjero se reencuentre con sus raíces.') }}</p>
+                <p>{{ __('Desde 2003, en el IICC unimos idioma y cultura como un legado vivo. Somos un puente humano para que México descubra la tradición china y un espacio de auténtica reconexión cultural para que la comunidad china en el extranjero se reencuentre con sus raíces.') }}</p>
+                <p>{{ __('Fundada en 2003 con donaciones de empresarios taiwaneses y miembros de la comunidad en México, esta escuela se registró oficialmente en 2005 y se constituyó como fundación sin fines de lucro en 2019.') }}</p>
+                <p>{{ __('Con el espíritu de «Sembrar para que las futuras generaciones cosechen», hemos trabajado con dedicación en esta tierra; además de permitir que los hijos de la comunidad y nuestros amigos mexicanos aprendan chino mandarín, nos dedicamos a crear una plataforma de intercambio cultural, con el deseo de retribuir y contribuir a la sociedad mexicana.') }}</p>
             </div>
             <img src="{{ $historyCover['src'] }}" alt="{{ $historyCover['alt'] }}" width="1280" height="960" loading="lazy" decoding="async" class="aspect-4/3 w-full rounded-2xl bg-neutral-100 object-cover">
         </div>
 
-        <div class="mx-auto mt-12 max-w-7xl">
-            <div class="max-w-4xl space-y-4 text-pretty text-neutral-700">
-                <p>{{ __('Fundada en 2003 con donaciones de empresarios taiwaneses y miembros de la comunidad en México, esta escuela se registró oficialmente en 2005 y se constituyó como fundación sin fines de lucro en 2019.') }}</p>
-                <p>{{ __('Con el espíritu de «Sembrar para que las futuras generaciones cosechen», hemos trabajado con dedicación en esta tierra; además de permitir que los hijos de la comunidad y nuestros amigos mexicanos aprendan chino mandarín, nos dedicamos a crear una plataforma de intercambio cultural, con el deseo de retribuir y contribuir a la sociedad mexicana.') }}</p>
-            </div>
-            <div class="mt-8 grid gap-6 sm:grid-cols-2">
+        <div class="mx-auto mt-10 max-w-7xl">
+            <div class="grid gap-6 sm:grid-cols-2">
                 @foreach ($historyPhotos as $photo)
                     <figure>
                         <img src="{{ $photo['src'] }}" alt="{{ $photo['alt'] }}" loading="lazy" decoding="async" class="h-auto w-full rounded-2xl bg-neutral-100 sm:h-96 sm:object-contain">
@@ -161,19 +159,21 @@
                 },
             }" x-init="update()">
                 <div x-ref="rail" x-on:scroll.debounce.50ms="update()" class="-mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" role="list" aria-label="{{ __('Conoce a Nuestros Maestros Expertos') }}">
-                    @foreach ($teachers as [$slug, $name, $hanzi, $years])
+                    @foreach ($teachers as [$slug, $name, $hanzi, $years, $classes])
                         <div role="listitem" class="w-2/3 shrink-0 snap-start text-center sm:w-1/4">
                             <img src="{{ asset("img/Nosotros/maestros/{$slug}.webp") }}" alt="{{ $name }}" width="600" height="600" loading="lazy" decoding="async" class="aspect-square w-full rounded-2xl bg-neutral-200 object-cover">
                             <p class="mt-3 font-semibold">{{ $name }}</p>
                             @if ($hanzi)
                                 <p class="font-kai text-sm text-neutral-600" lang="zh-Hant">{{ $hanzi }}</p>
                             @endif
-                            @if ($years)
-                                <p class="mt-2 flex flex-wrap justify-center gap-1.5 text-xs font-medium">
-                                    <span class="rounded-full bg-brand-orange/15 px-2.5 py-1 text-neutral-800">{{ __('+:years años', ['years' => $years]) }}</span>
-                                    <span class="rounded-full bg-brand-blue/10 px-2.5 py-1 text-brand-blue">{{ __('Presencial y en línea') }}</span>
-                                </p>
-                            @endif
+                            <p class="mt-2 flex flex-wrap justify-center gap-1.5 text-xs font-medium">
+                                <span class="rounded-full bg-brand-orange/15 px-2.5 py-1 text-neutral-800">{{ $years === 1 ? __('1 año') : __('+:years años', ['years' => $years]) }}</span>
+                                <span class="rounded-full bg-brand-blue/10 px-2.5 py-1 text-brand-blue">{{ match ($classes) {
+                                    'b' => __('Presencial y en línea'),
+                                    'p' => __('Presencial'),
+                                    default => __('En línea'),
+                                } }}</span>
+                            </p>
                         </div>
                     @endforeach
                 </div>

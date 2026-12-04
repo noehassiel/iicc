@@ -30,7 +30,7 @@
             'summary' => __('Estancias de inmersión y perfeccionamiento intensivo del idioma chino en Taiwán.'),
             'columns' => [
                 __('Dirigido a') => __(
-                    'Estudiantes mayores de 18 años con bachillerato concluido que deseen estudiar chino intensivo por periodos de 2 (verano), 3, 6, 9 o 12 meses.',
+                    'Estudiantes mayores de 18 años con bachillerato concluido que deseen estudiar chino mandarín intensivo por periodos de 2 (verano), 3, 6, 9 o 12 meses.',
                 ),
                 __('Beneficios') => __(
                     'Estipendio mensual de NT$28,000 para colegiatura, alojamiento y manutención. (Convocatoria 2026)',
@@ -342,7 +342,7 @@
                 <div class="rounded-2xl bg-white p-5 shadow-sm">
                     <dt class="font-semibold">{{ __('Dirigido a') }}</dt>
                     <dd class="mt-2 text-neutral-600">
-                        {{ __('Aspirantes interesados en realizar estancias de idioma chino, Licenciatura, Maestría o Doctorado en universidades de China.') }}
+                        {{ __('Aspirantes interesados en realizar estancias de idioma chino, Licenciatura, Maestría o Doctorado en universidades de China Continental.') }}
                     </dd>
                 </div>
                 <div class="rounded-2xl bg-white p-5 shadow-sm">
@@ -362,7 +362,7 @@
             <div class="mt-6 rounded-2xl bg-white p-6 shadow-sm">
                 <h3 class="font-semibold">{{ __('¿Cómo podemos ayudarte en el IICC?') }}</h3>
                 <p class="mt-2 text-neutral-600">
-                    {{ __('En IICC te brindamos la preparación lingüística y, a solicitud del alumno regular, emitimos 1 carta de recomendación académica. No obstante, la selección del programa y la postulación son 100% personales a través de Campus China Continental.') }}
+                    {{ __('En IICC te brindamos la preparación lingüística y, a solicitud del alumno regular, emitimos 1 carta de recomendación académica. No obstante, la selección del programa y la postulación son 100% personales a través de Campus China.') }}
                 </p>
             </div>
 

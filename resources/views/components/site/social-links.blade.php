@@ -1,8 +1,8 @@
 @props(['onDark' => false])
 
 {{-- Instagram and Facebook as real buttons, used wherever the copy invites people to follow IICC. --}}
-<div {{ $attributes->class('flex flex-wrap items-center gap-3') }}>
-    <span @class(['text-sm', 'text-white/85' => $onDark, 'text-neutral-600' => ! $onDark])>{{ __('Síguenos en') }}</span>
+<div {{ $attributes->class('flex flex-wrap items-center gap-x-3 gap-y-2 max-sm:justify-center') }}>
+    <span @class(['text-sm', 'max-sm:w-full max-sm:text-center', 'text-white/85' => $onDark, 'text-neutral-600' => ! $onDark])>{{ __('Síguenos en') }}</span>
     <a href="{{ config('site.instagram') }}" target="_blank" rel="noopener" @class([
         'inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition hover:brightness-110',
         'bg-white text-neutral-900' => $onDark,

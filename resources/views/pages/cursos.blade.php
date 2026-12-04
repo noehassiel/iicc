@@ -5,14 +5,14 @@
             'title' => __('Niños'),
             'ages' => __('6 – 11 años'),
             'focus' => __(
-                'Aprende chino de forma lúdico a través de juegos, canciones y manualidades para sentar bases sólidas.',
+                'Aprende chino mandarín de forma lúdico a través de juegos, canciones y manualidades para sentar bases sólidas.',
             ),
         ],
         [
             'id' => 'adolescentes',
             'title' => __('Adolescentes'),
             'ages' => __('12 – 17 años'),
-            'focus' => __('Aprende chino de forma natural y comunícate con las bases del idioma chino.'),
+            'focus' => __('Aprende chino mandarín de forma natural y comunícate con las bases del idioma chino.'),
         ],
         [
             'id' => 'adultos',
@@ -384,7 +384,7 @@
         <div class="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-20">
             <div class="lg:sticky lg:top-28 lg:self-start">
                 <x-site.section-heading
-                    :eyebrow="__('IICC')">{{ __('¿Por qué aprender chino con el IICC?') }}</x-site.section-heading>
+                    :eyebrow="__('IICC')">{{ __('¿Por qué aprender chino mandarín con el IICC?') }}</x-site.section-heading>
 
                 <div class="course-reason-panel relative mt-10 hidden aspect-square overflow-hidden rounded-3xl bg-brand-blue lg:block" aria-hidden="true">
                     @foreach ($reasons as $reason)
