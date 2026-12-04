@@ -1,23 +1,7 @@
 @php
-    /** @var list<array{src: string, alt: string}> $summer */
-    $summer = array_map(fn (string $photo): array => [
-        'src' => asset("img/other/{$photo}.webp"),
-        'alt' => __('Curso de Verano en IICC'),
-    ], ['CursodeVerano', 'CursodeVerano2', 'CursodeVerano3', 'CursodeVerano4']);
-
-    /** Cultural-class photos: [file in img/other, caption]. They follow the summer photos in the lightbox. */
-    $cultural = [
-        ['cultural-tanghulu', __('Taller gastronómico preparación de Tanghulu')],
-        ['cultural-dumplings', __('Taller gastronómico preparación de dumplings')],
-        ['cultural-tinta-soplada', __('Clase de arte tradicional pintura de tinta soplada')],
-        ['cultural-diabolo-taller', __('Arte tradicional taller de diábolo')],
-        ['cultural-diabolo-clase', __('Clase del diábolo tradicional')],
-        ['cultural-artes-marciales', __('Clase de artes marciales chinas y expresión corporal')],
-    ];
-
-    foreach ($cultural as [$photo, $caption]) {
-        $summer[] = ['src' => asset("img/other/{$photo}.webp"), 'alt' => $caption];
-    }
+    /** @var list<array{src: string, alt: string, caption: string, online: bool}> $summer Managed from the admin panel (admin.site-images). */
+    $summer = App\Support\SiteImages::gallery('otros-servicios.verano');
+    $translationPhotos = App\Support\SiteImages::slots('otros-servicios.traduccion');
 @endphp
 
 <x-layouts.site title="Otros Servicios">
@@ -185,16 +169,12 @@
 
             <h3 class="mt-12 text-lg font-semibold">{{ __('Nuestra Experiencia en Acción') }}</h3>
             <div class="mt-4 grid gap-4 sm:grid-cols-3">
-                @foreach ([
-                    __('Presencia profesional y confianza en tu stand.'),
-                    __('Atención a compradores y explicación técnica directa.'),
-                    __('Interpretación precisa y fluida en negociaciones clave.'),
-                ] as $index => $caption)
+                @foreach ($translationPhotos as $photo)
                     <figure>
-                        <a href="{{ asset('img/other/Traduccion'.($index + 1).'.webp') }}" target="_blank" rel="noopener">
-                            <img src="{{ asset('img/other/Traduccion'.($index + 1).'.webp') }}" alt="{{ $caption }}" loading="lazy" class="aspect-[4/3] w-full rounded-xl object-cover">
+                        <a href="{{ $photo['src'] }}" target="_blank" rel="noopener">
+                            <img src="{{ $photo['src'] }}" alt="{{ $photo['alt'] }}" loading="lazy" class="aspect-[4/3] w-full rounded-xl object-cover">
                         </a>
-                        <figcaption class="mt-2 text-sm text-neutral-600">{{ $caption }}</figcaption>
+                        <figcaption class="mt-2 text-sm text-neutral-600">{{ $photo['caption'] }}</figcaption>
                     </figure>
                 @endforeach
             </div>

@@ -28,43 +28,20 @@
     ];
 
     $spaces = [
-        ['key' => 'afuera', 'cover' => 1, 'photos' => ['exterior-puerta-principal', 'exterior-patio-1', 'exterior-patio-2', 'exterior-cocina-sanitario'], 'title' => __('Planta Baja (afuera)'), 'text' => __('Un amplio patio al aire libre donde se celebran talleres culturales mensuales y eventos comunitarios; el lugar de juego favorito durante el recreo. Cuenta además con cocina para talleres y sanitarios para hombres al fondo.')],
-        ['key' => 'interior', 'cover' => 0, 'photos' => ['interior-recepcion', 'interior-direccion', 'interior-aula-1', 'interior-aula-2', 'interior-pasillo', 'interior-biblioteca'], 'title' => __('Planta Baja (interior)'), 'text' => __('La planta baja alberga dos cómodas aulas de clase, el área de recepción y secretaría para atención a alumnos, y la oficina de dirección general.')],
-        ['key' => 'piso1', 'cover' => 0, 'photos' => ['piso1-aula-ninos-1', 'piso1-aula-ninos-2', 'piso1-aula-ninos-3', 'piso1-aula-ninos-4', 'piso1-aula-1-1', 'piso1-aula-1-2', 'piso1-aula-2', 'piso1-aula-3-1', 'piso1-aula-3-2', 'piso1-pasillo', 'piso1-sanitario-1', 'piso1-sanitario-2'], 'title' => __('Primer Piso'), 'text' => __('Espacio de aulas múltiples: cuenta con un gran salón interactivo para cursos infantiles y campamentos, tres aulas adicionales y sanitarios para damas.')],
+        ['key' => 'afuera', 'cover' => 1, 'title' => __('Planta Baja (afuera)'), 'text' => __('Un amplio patio al aire libre donde se celebran talleres culturales mensuales y eventos comunitarios; el lugar de juego favorito durante el recreo. Cuenta además con cocina para talleres y sanitarios para hombres al fondo.')],
+        ['key' => 'interior', 'cover' => 0, 'title' => __('Planta Baja (interior)'), 'text' => __('La planta baja alberga dos cómodas aulas de clase, el área de recepción y secretaría para atención a alumnos, y la oficina de dirección general.')],
+        ['key' => 'piso1', 'cover' => 0, 'title' => __('Primer Piso'), 'text' => __('Espacio de aulas múltiples: cuenta con un gran salón interactivo para cursos infantiles y campamentos, tres aulas adicionales y sanitarios para damas.')],
     ];
 
-    // Caption per photo, named after the space it shows.
-    $captions = [
-        'exterior-puerta-principal' => __('Entrada principal'),
-        'exterior-patio-1' => __('Patio'),
-        'exterior-patio-2' => __('Patio'),
-        'exterior-cocina-sanitario' => __('Cocina y sanitario de hombres'),
-        'interior-recepcion' => __('Recepción'),
-        'interior-direccion' => __('Dirección general'),
-        'interior-aula-1' => __('Aula'),
-        'interior-aula-2' => __('Aula'),
-        'interior-pasillo' => __('Pasillo'),
-        'interior-biblioteca' => __('Biblioteca'),
-        'piso1-aula-ninos-1' => __('Salón infantil'),
-        'piso1-aula-ninos-2' => __('Salón infantil'),
-        'piso1-aula-ninos-3' => __('Salón infantil'),
-        'piso1-aula-ninos-4' => __('Salón infantil'),
-        'piso1-aula-1-1' => __('Salón infantil'),
-        'piso1-aula-1-2' => __('Salón infantil'),
-        'piso1-aula-2' => __('Aula'),
-        'piso1-aula-3-1' => __('Aula'),
-        'piso1-aula-3-2' => __('Aula'),
-        'piso1-pasillo' => __('Pasillo'),
-        'piso1-sanitario-1' => __('Sanitario de damas'),
-        'piso1-sanitario-2' => __('Sanitario de damas'),
-    ];
+    $historyCover = App\Support\SiteImages::slot('nosotros.historia-portada', 'foto');
+    $historyPhotos = App\Support\SiteImages::slots('nosotros.historia-fotos');
 
-    /** @var array<string, list<array{src: string, alt: string}>> $gallery */
+    /** @var array<string, list<array{src: string, alt: string}>> $gallery Managed from the admin panel (admin.site-images). */
     $gallery = collect($spaces)
-        ->mapWithKeys(fn (array $space): array => [$space['key'] => array_map(fn (string $photo): array => [
-            'src' => asset("img/Nosotros/instituto/{$photo}.webp"),
-            'alt' => $space['title'].' · '.$captions[$photo],
-        ], $space['photos'])])
+        ->mapWithKeys(fn (array $space): array => [$space['key'] => array_map(fn (array $photo): array => [
+            'src' => $photo['src'],
+            'alt' => $space['title'].($photo['caption'] !== '' ? ' · '.$photo['caption'] : ''),
+        ], App\Support\SiteImages::gallery("nosotros.{$space['key']}"))])
         ->all();
 @endphp
 
@@ -102,7 +79,7 @@
                 <x-site.section-heading :eyebrow="__('Nuestra Historia')">{{ __('Desde 2003: Mucho más que una escuela') }}</x-site.section-heading>
                 <p class="mt-4 text-neutral-700">{{ __('Desde 2003, en el IICC unimos idioma y cultura como un legado vivo. Somos un puente humano para que México descubra la tradición china y un espacio de auténtica reconexión cultural para que la comunidad china en el extranjero se reencuentre con sus raíces.') }}</p>
             </div>
-            <img src="{{ asset('img/Nosotros/instituto/exterior-puerta-principal.webp') }}" alt="{{ __('Planta Baja (afuera)') }}" width="1280" height="960" loading="lazy" decoding="async" class="aspect-4/3 w-full rounded-2xl bg-neutral-100 object-cover">
+            <img src="{{ $historyCover['src'] }}" alt="{{ $historyCover['alt'] }}" width="1280" height="960" loading="lazy" decoding="async" class="aspect-4/3 w-full rounded-2xl bg-neutral-100 object-cover">
         </div>
 
         <div class="mx-auto mt-12 max-w-7xl">
@@ -111,10 +88,10 @@
                 <p>{{ __('Con el espíritu de «Sembrar para que las futuras generaciones cosechen», hemos trabajado con dedicación en esta tierra; además de permitir que los hijos de la comunidad y nuestros amigos mexicanos aprendan chino mandarín, nos dedicamos a crear una plataforma de intercambio cultural, con el deseo de retribuir y contribuir a la sociedad mexicana.') }}</p>
             </div>
             <div class="mt-8 grid gap-6 sm:grid-cols-2">
-                @foreach ([['miembros-2005-2011', __('Miembros de la institución (2005-2011)')], ['donantes-y-miembros-historicos', __('Foto grupal de donantes y miembros históricos')]] as [$photo, $caption])
+                @foreach ($historyPhotos as $photo)
                     <figure>
-                        <img src="{{ asset("img/Nosotros/{$photo}.webp") }}" alt="{{ $caption }}" loading="lazy" decoding="async" class="h-auto w-full rounded-2xl bg-neutral-100 sm:h-96 sm:object-contain">
-                        <figcaption class="mt-2 text-center text-sm text-neutral-600">{{ $caption }}</figcaption>
+                        <img src="{{ $photo['src'] }}" alt="{{ $photo['alt'] }}" loading="lazy" decoding="async" class="h-auto w-full rounded-2xl bg-neutral-100 sm:h-96 sm:object-contain">
+                        <figcaption class="mt-2 text-center text-sm text-neutral-600">{{ $photo['caption'] }}</figcaption>
                     </figure>
                 @endforeach
             </div>
@@ -239,8 +216,8 @@
                     <x-site.section-heading :eyebrow="__('Nuestro Entorno')">{{ __('Un entorno luminoso y acogedor, pensado para aprender con calma y vivir la cultura.') }}</x-site.section-heading>
                     <p class="mt-4 text-neutral-700">{{ __('Ubicado en el corazón de la Ciudad de México, a pocos pasos del emblemático Monumento a la Revolución, el IICC cuenta con instalaciones cómodas, seguras y luminosas diseñadas para el bienestar de nuestra comunidad. Nuestro campus combina la tranquilidad necesaria para el estudio con espacios abiertos para la convivencia y el intercambio cultural.') }}</p>
                 </div>
-                <button type="button" x-on:click="show('afuera', 2)" class="group relative block w-full cursor-zoom-in overflow-hidden rounded-2xl bg-neutral-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue" aria-label="{{ __('Ampliar foto') }}: {{ __('Planta Baja (afuera)') }}">
-                    <img src="{{ asset('img/Nosotros/instituto/exterior-patio-2.webp') }}" alt="" width="1280" height="960" loading="lazy" decoding="async" class="aspect-4/3 w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-[1.04]">
+                <button type="button" x-on:click="show('afuera', {{ isset($gallery['afuera'][2]) ? 2 : 0 }})" class="group relative block w-full cursor-zoom-in overflow-hidden rounded-2xl bg-neutral-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue" aria-label="{{ __('Ampliar foto') }}: {{ __('Planta Baja (afuera)') }}">
+                    <img src="{{ ($gallery['afuera'][2] ?? $gallery['afuera'][0])['src'] }}" alt="" width="1280" height="960" loading="lazy" decoding="async" class="aspect-4/3 w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-[1.04]">
                 </button>
             </div>
 
@@ -248,7 +225,7 @@
                 @foreach ($spaces as $space)
                     <article class="overflow-hidden rounded-2xl bg-white">
                         <button type="button" x-on:click="show('{{ $space['key'] }}', {{ $space['cover'] }})" class="group relative block w-full cursor-zoom-in overflow-hidden bg-neutral-200 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-brand-blue" aria-label="{{ __('Ampliar foto') }}: {{ $space['title'] }}">
-                            <img src="{{ $gallery[$space['key']][$space['cover']]['src'] }}" alt="" width="1280" height="960" loading="lazy" decoding="async" class="aspect-4/3 w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-[1.04]">
+                            <img src="{{ ($gallery[$space['key']][$space['cover']] ?? $gallery[$space['key']][0])['src'] }}" alt="" width="1280" height="960" loading="lazy" decoding="async" class="aspect-4/3 w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-[1.04]">
                         </button>
                         <div class="p-6">
                             <h3 class="text-lg font-semibold">{{ $space['title'] }}</h3>

@@ -1,4 +1,10 @@
 @php
+    $heroPhoto = App\Support\SiteImages::slot('becas.portada', 'foto');
+    $ceremonyPhoto = App\Support\SiteImages::slot('becas.excelencia-principal', 'foto');
+    $excellencePhotos = App\Support\SiteImages::gallery('becas.excelencia-galeria');
+    $taiwanPhotos = App\Support\SiteImages::gallery('becas.taiwan');
+    $chinaPhotos = App\Support\SiteImages::gallery('becas.china');
+
     $taiwanScholarships = [
         [
             'id' => 'beca-taiwan-moe',
@@ -126,7 +132,7 @@
                 <x-site.whatsapp-button :message="__('Hola, me gustaría recibir asesoría sobre becas.')"
                     class="mt-8">{{ __('Solicita asesoría de becas') }}</x-site.whatsapp-button>
             </div>
-            <img src="{{ asset('img/Becas/becas-y-movilidad.webp') }}" alt="{{ __('Beca de Excelencia IICC') }}"
+            <img src="{{ $heroPhoto['src'] }}" alt="{{ $heroPhoto['alt'] }}"
                 width="586" height="878" decoding="async" fetchpriority="high"
                 class="aspect-4/5 w-full max-w-sm rounded-2xl bg-neutral-100 object-cover object-top shadow-sm md:max-w-none">
         </div>
@@ -176,12 +182,12 @@
             <x-site.section-heading
                 :eyebrow="__('Beca de Excelencia IICC')">{{ __('Reconocemos el compromiso, la disciplina y el talento de nuestros estudiantes.') }}</x-site.section-heading>
 
-            <img src="{{ asset('img/Becas/beca-ceremonia.webp') }}" alt="{{ __('Beca de Excelencia IICC') }}"
+            <img src="{{ $ceremonyPhoto['src'] }}" alt="{{ $ceremonyPhoto['alt'] }}"
                 width="1280" height="720" loading="lazy" decoding="async"
                 class="mt-8 aspect-video w-full rounded-2xl bg-neutral-100 object-cover">
             <div class="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
-                @foreach (['beca-foto-grupal', 'beca-excelencia-1', 'beca-excelencia-2', 'beca-excelencia-3'] as $photo)
-                    <img src="{{ asset("img/Becas/{$photo}.webp") }}" alt="{{ __('Beca de Excelencia IICC') }}"
+                @foreach ($excellencePhotos as $photo)
+                    <img src="{{ $photo['src'] }}" alt="{{ $photo['alt'] }}"
                         width="900" height="675" loading="lazy" decoding="async"
                         class="aspect-4/3 w-full rounded-xl bg-neutral-100 object-cover">
                 @endforeach
@@ -309,8 +315,8 @@
 
             <h3 class="mt-10 font-semibold">{{ __('Más momentos en Taiwán: Nuestros alumnos en el extranjero') }}</h3>
             <div class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
-                @foreach (range(1, 3) as $i)
-                    <img src="/img/Becas/Beca-TW{{ $i }}.png" alt="" loading="lazy"
+                @foreach ($taiwanPhotos as $photo)
+                    <img src="{{ $photo['src'] }}" alt="{{ $photo['alt'] }}" loading="lazy"
                         class="aspect-square w-full rounded-xl object-cover">
                 @endforeach
             </div>
@@ -404,8 +410,8 @@
             <h3 class="mt-10 font-semibold">
                 {{ __('Más momentos en China Continental: Nuestros alumnos en el extranjero') }}</h3>
             <div class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
-                @foreach (range(1, 3) as $i)
-                    <img src="/img/Becas/Beca-CN{{ $i }}.png" alt="" loading="lazy"
+                @foreach ($chinaPhotos as $photo)
+                    <img src="{{ $photo['src'] }}" alt="{{ $photo['alt'] }}" loading="lazy"
                         class="aspect-square w-full rounded-xl object-cover">
                 @endforeach
             </div>

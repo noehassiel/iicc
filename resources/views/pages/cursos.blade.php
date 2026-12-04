@@ -63,30 +63,21 @@
     ];
 
     /**
-     * Class photos per section, in display order. The second value marks screenshots of online classes.
+     * Class photos per section, in display order (managed from the admin panel: admin.site-images).
      *
-     * @var array<string, array{folder: string, alt: string, shots: list<array{0: int, 1: bool}>}> $photoSets
+     * @var array<string, list<array{src: string, alt: string, caption: string, online: bool}>> $gallery
      */
-    $photoSets = [
-        'ninos' => ['folder' => 'Claseninos', 'alt' => __('Clase de chino para niños en el IICC'), 'shots' => [[5, false], [4, false], [2, false], [6, false], [3, false], [1, true]]],
-        'adolescentes' => ['folder' => 'Claseadolescente', 'alt' => __('Clase de chino para adolescentes en el IICC'), 'shots' => [[3, false], [2, false], [4, false], [5, false], [1, true]]],
-        'adultos' => ['folder' => 'Claseadultos', 'alt' => __('Clase de chino para adultos en el IICC'), 'shots' => [[2, false], [3, false], [1, false], [4, true]]],
-        'grupal' => ['folder' => 'Clasegrupal', 'alt' => __('Clase grupal de chino en el IICC'), 'shots' => [[3, false], [2, false], [1, true]]],
-        'particular' => ['folder' => 'Claseparticular', 'alt' => __('Clase particular de chino en el IICC'), 'shots' => [[2, false], [3, true], [1, true], [4, true]]],
-    ];
-
-    /** @var array<string, list<array{src: string, alt: string, online: bool}>> $gallery */
-    $gallery = collect($photoSets)
-        ->map(fn (array $set): array => array_map(fn (array $shot): array => [
-            'src' => asset("img/Cursos/{$set['folder']}/{$set['folder']}{$shot[0]}.jpg"),
-            'alt' => $set['alt'],
-            'online' => $shot[1],
-        ], $set['shots']))
+    $gallery = collect(['ninos', 'adolescentes', 'adultos', 'particular'])
+        ->mapWithKeys(fn (string $group): array => [$group => App\Support\SiteImages::gallery("cursos.{$group}")])
         ->all();
+    $gallery['grupal'] = array_values(App\Support\SiteImages::slots('cursos.grupal'));
 
-    $ageCovers = ['ninos' => $gallery['ninos'][2], 'adolescentes' => $gallery['adolescentes'][2], 'adultos' => $gallery['adultos'][0]];
+    $levelMaps = App\Support\SiteImages::slots('cursos.mapa');
+    $levelMap = $levelMaps[app()->getLocale() === 'zh_TW' ? 'zh' : 'es'];
 
-    $heroDeck = [$gallery['ninos'][3], $gallery['adolescentes'][1], $gallery['adultos'][1], $gallery['grupal'][0]];
+    $ageCovers = ['ninos' => $gallery['ninos'][2] ?? $gallery['ninos'][0], 'adolescentes' => $gallery['adolescentes'][2] ?? $gallery['adolescentes'][0], 'adultos' => $gallery['adultos'][0]];
+
+    $heroDeck = [$gallery['ninos'][3] ?? $gallery['ninos'][0], $gallery['adolescentes'][1] ?? $gallery['adolescentes'][0], $gallery['adultos'][1] ?? $gallery['adultos'][0], $gallery['grupal'][0]];
 @endphp
 
 <x-layouts.site title="Cursos">
@@ -190,9 +181,9 @@
         <div class="mx-auto max-w-7xl space-y-12">
             <x-site.section-heading :eyebrow="__('Niveles')">{{ __('Mapa de niveles') }}</x-site.section-heading>
 
-            <a href="/img/Cursos/{{ app()->getLocale() === 'zh_TW' ? 'Mapa-denivelesenchino' : 'Mapa-denivelesenespanol' }}.png"
+            <a href="{{ $levelMap['src'] }}"
                 target="_blank" rel="noopener" class="block">
-                <img src="/img/Cursos/{{ app()->getLocale() === 'zh_TW' ? 'Mapa-denivelesenchino' : 'Mapa-denivelesenespanol' }}.png"
+                <img src="{{ $levelMap['src'] }}"
                     alt="{{ __('Mapa de niveles') }}" loading="lazy" class="w-full rounded-2xl border">
             </a>
 

@@ -9,7 +9,7 @@
                 'A partir de 6 años, presencial o en línea. Clases especializadas y grupos reducidos para una mayor interacción.',
             ),
             'image' => __('Foto de clase de cursos'),
-            'placeholder' => '/img/Inicio/Cursosatumedida.jpg',
+            'placeholder' => App\Support\SiteImages::slot('inicio.servicios', 'cursos')['src'],
         ],
         [
             'route' => 'certificaciones',
@@ -18,7 +18,7 @@
                 'Con la guía de profesores expertos, materiales actualizados y simulacros reales, aseguramos tu éxito en los exámenes oficiales.',
             ),
             'image' => __('Foto de examen / certificación'),
-            'placeholder' => '/img/Inicio/Certificacionesoficiales.jpg',
+            'placeholder' => App\Support\SiteImages::slot('inicio.servicios', 'certificaciones')['src'],
         ],
         [
             'route' => 'becas',
@@ -27,7 +27,7 @@
                 'Apoyamos tu dedicación con becas de excelencia académica y te brindamos la oportunidad de postular a diversas becas internacionales.',
             ),
             'image' => __('Foto de becarios'),
-            'placeholder' => '/img/Inicio/Becasymovilidad.jpg',
+            'placeholder' => App\Support\SiteImages::slot('inicio.servicios', 'becas')['src'],
         ],
     ];
 
